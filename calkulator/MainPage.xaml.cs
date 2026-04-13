@@ -14,7 +14,6 @@ namespace calkulator
         InitializeComponent();
         }
 
-        //TODO Fixa så att numren kommer in korrekt
         private void NumberButton(object sender, EventArgs e) 
         {
             Button button = (Button)sender;
@@ -99,7 +98,16 @@ namespace calkulator
         }
         private void Switch_Button(object sender, EventArgs e) 
         {
-        
+            if (Number > 0)
+            {
+                Number = -Number;
+            }
+            else if (Number < 0)
+            {
+                Number = +Number;
+            }
+            EntryCalculations.Text = $" {Number} ";
+            curent_Number = "";
         }
         private void ClearButton(object sender, EventArgs e)
         {
