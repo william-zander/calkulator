@@ -33,32 +33,33 @@
                HorizontalTextAlignment="End"/>
 
         <!-- Rad 1 -->
-        <Button Grid.Row="2" Grid.Column="0" Text="C" Clicked="ClearButton" />
-        <Button Grid.Row="2" Grid.Column="1" Text="M+" Clicked="StoreInMemoryButton" />
-        <Button Grid.Row="2" Grid.Column="2" Text="M-" Clicked="CatchFromMemoryButton" />
-        <Button Grid.Row="2" Grid.Column="3" Text="/" Clicked="OperatorButton" />
+        <Button Grid.Row="2" Grid.Column="0" Text="C" Clicked="ClearButton" BackgroundColor="DarkRed"/>
+        <Button Grid.Row="2" Grid.Column="1" Text="M+" Clicked="StoreInMemoryButton" BackgroundColor="DarkRed"/>
+        <Button Grid.Row="2" Grid.Column="2" Text="M-" Clicked="CatchFromMemoryButton" BackgroundColor="DarkRed"/>
+        <Button Grid.Row="2" Grid.Column="3" Text="/" Clicked="OperatorButton" BackgroundColor="DarkRed"/>
 
         <!-- Rad 2 -->
-        <Button Grid.Row="3" Grid.Column="0" Text="7" Clicked="NumberButton" />
-        <Button Grid.Row="3" Grid.Column="1" Text="8" Clicked="NumberButton" />
-        <Button Grid.Row="3" Grid.Column="2" Text="9" Clicked="NumberButton" />
-        <Button Grid.Row="3" Grid.Column="3" Text="*" Clicked="OperatorButton" />
+        <Button Grid.Row="3" Grid.Column="0" Text="7" Clicked="NumberButton" BackgroundColor="DarkRed"/>
+        <Button Grid.Row="3" Grid.Column="1" Text="8" Clicked="NumberButton" BackgroundColor="DarkRed"/>
+        <Button Grid.Row="3" Grid.Column="2" Text="9" Clicked="NumberButton" BackgroundColor="DarkRed"/>
+        <Button Grid.Row="3" Grid.Column="3" Text="*" Clicked="OperatorButton" BackgroundColor="DarkRed"/>
 
         <!-- Rad 3 -->
-        <Button Grid.Row="4" Grid.Column="0" Text="4" Clicked="NumberButton" />
-        <Button Grid.Row="4" Grid.Column="1" Text="5" Clicked="NumberButton" />
-        <Button Grid.Row="4" Grid.Column="2" Text="6" Clicked="NumberButton" />
-        <Button Grid.Row="4" Grid.Column="3" Text="-" Clicked="OperatorButton" />
+        <Button Grid.Row="4" Grid.Column="0" Text="4" Clicked="NumberButton" BackgroundColor="DarkRed"/>
+        <Button Grid.Row="4" Grid.Column="1" Text="5" Clicked="NumberButton" BackgroundColor="DarkRed"/>
+        <Button Grid.Row="4" Grid.Column="2" Text="6" Clicked="NumberButton" BackgroundColor="DarkRed"/>
+        <Button Grid.Row="4" Grid.Column="3" Text="-" Clicked="OperatorButton" BackgroundColor="DarkRed"/>
 
         <!-- Rad 4 -->
-        <Button Grid.Row="5" Grid.Column="0" Text="1" Clicked="NumberButton" />
-        <Button Grid.Row="5" Grid.Column="1" Text="2" Clicked="NumberButton" />
-        <Button Grid.Row="5" Grid.Column="2" Text="3" Clicked="NumberButton" />
-        <Button Grid.Row="5" Grid.Column="3" Text="+" Clicked="OperatorButton" />
+        <Button Grid.Row="5" Grid.Column="0" Text="1" Clicked="NumberButton" BackgroundColor="DarkRed"/>
+        <Button Grid.Row="5" Grid.Column="1" Text="2" Clicked="NumberButton" BackgroundColor="DarkRed"/>
+        <Button Grid.Row="5" Grid.Column="2" Text="3" Clicked="NumberButton" BackgroundColor="DarkRed"/>
+        <Button Grid.Row="5" Grid.Column="3" Text="+" Clicked="OperatorButton" BackgroundColor="DarkRed"/>
 
         <!-- Rad 5 -->
-        <Button Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Text="0" Clicked="NumberButton" HorizontalOptions="FillAndExpand" />
-        <Button Grid.Row="6" Grid.Column="2" Text="." Clicked="NumberButton" />
-        <Button Grid.Row="6" Grid.Column="3" Text="=" Clicked="EqualButton" />
+        <Button Grid.Row="6" Grid.Column="0" Text="+/-" Clicked="Switch_Button" BackgroundColor="DarkRed"/>
+        <Button Grid.Row="6" Grid.Column="1" Text="0" Clicked="NumberButton" BackgroundColor="DarkRed"/>
+        <Button Grid.Row="6" Grid.Column="2" Text="." Clicked="Decimal_Butten" BackgroundColor="DarkRed"/>
+        <Button Grid.Row="6" Grid.Column="3" Text="=" Clicked="EqualButton" BackgroundColor="DarkRed"/>
     </Grid>
 </ContentPage>
