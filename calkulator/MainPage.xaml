@@ -57,9 +57,9 @@
         <Button Grid.Row="5" Grid.Column="3" Text="+" Clicked="OperatorButton" BackgroundColor="DarkRed"/>
 
         <!-- Rad 5 -->
-        <Button Grid.Row="6" Grid.Column="0" Text="+/-" Clicked="Switch_Button" BackgroundColor="DarkRed"/>
+        <Button Grid.Row="6" Grid.Column="0" Text="+/-" Clicked="SwitchButton" BackgroundColor="DarkRed"/>
         <Button Grid.Row="6" Grid.Column="1" Text="0" Clicked="NumberButton" BackgroundColor="DarkRed"/>
-        <Button Grid.Row="6" Grid.Column="2" Text="." Clicked="Decimal_Butten" BackgroundColor="DarkRed"/>
+        <Button Grid.Row="6" Grid.Column="2" Text="." Clicked="DecimalButton" BackgroundColor="DarkRed"/>
         <Button Grid.Row="6" Grid.Column="3" Text="=" Clicked="EqualButton" BackgroundColor="DarkRed"/>
     </Grid>
 </ContentPage>

@@ -4,10 +4,10 @@ namespace calkulator
 {
     public partial class MainPage : ContentPage
     { 
-        private double accumulator = 0;
-        private double Number = 0;
-        private string räknesett = "";
-        private string curent_Number = "";
+        private double accumulator  = 0;
+        private double number = 0;
+        private string arithmetic = "";
+        private string current_number = "";
 
         public MainPage()   
         {  
@@ -18,96 +18,95 @@ namespace calkulator
         {
             Button button = (Button)sender;
 
-            curent_Number += button.Text;
+            current_number += button.Text;
 
-            if (double.TryParse(curent_Number, out double input))  
-            {
-              Number = input;
+            if (double.TryParse(current_number, out double input))  
+            { 
+              number = input;
               EntryCalculations.Text += button.Text;
-              EntryResult.Text = Number.ToString();
+              EntryResult.Text = number.ToString();
             }
         }
-        //TODO Fixa så att de inte kraschar när jag tycker wupprepat på =
         private void OperatorButton(object sender, EventArgs e)
         {
-            if (räknesett != "")
+            if (arithmetic != "")
             {
                 Calculate();
             }
             else
             {
-                accumulator = Number;
-                Debug.WriteLine(accumulator);
+                accumulator  = number;
+                Debug.WriteLine(accumulator );
             }
 
             Button button = (Button)sender;
-            räknesett = button.Text;
+            arithmetic = button.Text;
 
-            EntryCalculations.Text = $" {räknesett} ";
-            curent_Number = "";
+            EntryCalculations.Text = $" {arithmetic} ";
+            current_number = "";
         }
         private void EqualButton(object sender, EventArgs e)
         {
             Calculate();
-            EntryResult.Text = accumulator.ToString();
-            EntryCalculations.Text = accumulator.ToString();
-            räknesett = "";
-            Number = 0;
+            EntryResult.Text = accumulator .ToString();
+            EntryCalculations.Text = accumulator .ToString();
+            arithmetic = "";
+            number = 0;
         }
         private void Calculate()
         {
-            switch (räknesett)
+            switch (arithmetic)
             {
                 case "+":
-                    Debug.WriteLine(accumulator);
-                    accumulator += Number;
-                    Debug.WriteLine(accumulator);
+                    Debug.WriteLine(accumulator );
+                    accumulator  += number;
+                    Debug.WriteLine(accumulator );
                     break;
                 case "-":
-                    accumulator -= Number;
+                    accumulator  -= number;
                     break;
                 case "*":
-                    accumulator *= Number;
+                    accumulator  *= number;
                     break;
                 case "/":
-                    if (Number == 0) // Hantera division med noll
+                    if (number == 0) // Hantera division med noll
                     {
                         DisplayAlert("Fel!", "Division med noll är ej tillåtet.", "OK");
                         Clear();
                         return;
                     }
-                    accumulator /= Number;
+                    accumulator  /= number;
                     break;
             }
 
-            Number = 0;
+            number = 0;
         }
-        private void Decimal_Butten(object sender, EventArgs e)
+        private void DecimalButton(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(curent_Number))
+            if (string.IsNullOrEmpty(current_number))
             {
-                curent_Number = "0,";
+                current_number = "0,";
             }
-            else if (!curent_Number.Contains(","))
+            else if (!current_number.Contains(","))
             {
-                curent_Number += ",";
+                current_number += ",";
             }
 
-            EntryResult.Text = curent_Number;
+            EntryResult.Text = current_number;
             EntryCalculations.Text += ",";
         }
-        private void Switch_Button(object sender, EventArgs e) 
+        private void SwitchButton(object sender, EventArgs e) 
         {
-            if (Number > 0)
+            if (number > 0)
             {
-                Number = -Number;
+                number = -number;
             }
-            else if (Number < 0)
+            else if (number < 0)
             {
-                Number = +Number;
+                number = +number;
             }
-            EntryCalculations.Text = $" {Number} ";
-            curent_Number = "";
+            EntryCalculations.Text = $" {number} ";
+            current_number = "";
         }
         private void ClearButton(object sender, EventArgs e)
         {
@@ -115,12 +114,12 @@ namespace calkulator
         }
         private void Clear()
         {
-            accumulator = 0;
-            Number = 0;
+            accumulator  = 0;
+            number = 0;
             EntryResult.Text = "0";
-            räknesett = "";
+            arithmetic = "";
             EntryCalculations.Text = "";
-            curent_Number = "";   
+            current_number = "";   
         }
         private void StoreInMemoryButton(object sender, EventArgs e)
         {
