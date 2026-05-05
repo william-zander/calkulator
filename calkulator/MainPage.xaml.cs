@@ -106,6 +106,7 @@ namespace calkulator
                 number = +number;
             }
             EntryOver.Text = $" {number} ";
+
             current_number = "";
         }
         private void ClearButton(object sender, EventArgs e)
