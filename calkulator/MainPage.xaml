@@ -9,7 +9,7 @@
           ColumnSpacing="2"
           RowSpacing="2">
         <!-- Display för beräkningar -->
-        <Entry x:Name="EntryCalculations"
+        <Entry x:Name="EntryOver"
                Grid.Row="0"
                Grid.ColumnSpan="4"
                IsReadOnly="True"
@@ -21,7 +21,7 @@
                HorizontalTextAlignment="End"/>
 
         <!-- Display för resultat -->
-        <Entry x:Name="EntryResult"
+        <Entry x:Name="EntryUnder"
                Grid.Row="1"
                Grid.ColumnSpan="4"
                IsReadOnly="True"

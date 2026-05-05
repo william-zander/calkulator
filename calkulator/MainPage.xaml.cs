@@ -11,7 +11,8 @@ namespace calkulator
 
         public MainPage()   
         {  
-        InitializeComponent();
+            InitializeComponent();
+            EntryUnder.Text = number.ToString();
         }
 
         private void NumberButton(object sender, EventArgs e) 
@@ -19,8 +20,8 @@ namespace calkulator
             Button button = (Button)sender;
 
             current_number += button.Text;
-            EntryResult.Text = current_number;
-            EntryCalculations.Text += current_number;
+
+            EntryUnder.Text = current_number;
         }
         private void OperatorButton(object sender, EventArgs e)
         {
@@ -41,15 +42,17 @@ namespace calkulator
 
             Button button = (Button)sender;
             arithmetic = button.Text;
-
-            EntryCalculations.Text = $" {arithmetic} ";
             current_number = "";
         }
         private void EqualButton(object sender, EventArgs e)
         {
+            if (double.TryParse(current_number, out double input)) //gör om användans input till ett nummer som kan användas
+            {
+                number = input;
+            }
             Calculate();
-            EntryResult.Text = accumulator .ToString();
-            EntryCalculations.Text = accumulator .ToString();
+            EntryUnder.Text = accumulator .ToString();
+            EntryOver.Text = accumulator .ToString();
             arithmetic = "";
             number = 0;
         }
@@ -58,9 +61,7 @@ namespace calkulator
             switch (arithmetic)
             {
                 case "+":
-                    Debug.WriteLine(accumulator );
                     accumulator  += number;
-                    Debug.WriteLine(accumulator );
                     break;
                 case "-":
                     accumulator  -= number;
@@ -76,9 +77,8 @@ namespace calkulator
                         return;
                     }
                     accumulator  /= number;
-                    break;
+                break;
             }
-
             number = 0;
         }
         private void DecimalButton(object sender, EventArgs e)
@@ -92,8 +92,8 @@ namespace calkulator
                 current_number += ",";
             }
 
-            EntryResult.Text = current_number;
-            EntryCalculations.Text += ",";
+            EntryUnder.Text = current_number;
+            EntryOver.Text += ",";
         }
         private void SwitchButton(object sender, EventArgs e) 
         {
@@ -105,7 +105,7 @@ namespace calkulator
             {
                 number = +number;
             }
-            EntryCalculations.Text = $" {number} ";
+            EntryOver.Text = $" {number} ";
             current_number = "";
         }
         private void ClearButton(object sender, EventArgs e)
@@ -116,18 +116,18 @@ namespace calkulator
         {
             accumulator  = 0;
             number = 0;
-            EntryResult.Text = "0";
+            EntryUnder.Text = "0";
             arithmetic = "";
-            EntryCalculations.Text = "";
+            EntryOver.Text = "";
             current_number = "";   
         }
         private void StoreInMemoryButton(object sender, EventArgs e)
         {
-            EntryCalculations.Text = "Kommande funktion";
+            EntryOver.Text = "Kommande funktion";
         }
         private void CatchFromMemoryButton(object sender, EventArgs e)
         {
-            EntryCalculations.Text = "Kommande funktion";
+            EntryOver.Text = "Kommande funktion";
         }
     }
 }
