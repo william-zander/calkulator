@@ -19,16 +19,16 @@ namespace calkulator
             Button button = (Button)sender;
 
             current_number += button.Text;
-
-            if (double.TryParse(current_number, out double input))  
-            { 
-              number = input;
-              EntryCalculations.Text += button.Text;
-              EntryResult.Text = number.ToString();
-            }
+            EntryResult.Text = current_number;
+            EntryCalculations.Text += current_number;
         }
         private void OperatorButton(object sender, EventArgs e)
         {
+            if (double.TryParse(current_number, out double input)) //gör om användans input till ett nummer som kan användas
+            {
+                number = input;
+            }
+
             if (arithmetic != "")
             {
                 Calculate();
